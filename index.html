@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella Pizza | Prawdziwa Włoska Pizzeria</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        /* Zmienne CSS dla spójnej kolorystyki */
+        :root {
+            --primary-color: #D32F2F; /* Ciepła czerwień */
+            --secondary-color: #F57C00; /* Pomarańcz */
+            --bg-color: #FDF8F5; /* Jasny beż */
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset stylów */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Podstawowe klasy pomocnicze */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-decoration: none;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(245, 124, 0, 0.4);
+        }
+
+        /* Animacje wejścia (Fade-in) */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. Navbar */
+        nav {
+            background-color: #cbdac9;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 120px; /* Możesz dostosować tę wartość */
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 2. Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding-top: 80px; /* Offset na navbar */
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* 3. Menu Section */
+        .menu-section {
+            padding: 100px 0;
+            background-color: var(--bg-color);
+        }
+
+        .filter-btns {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            margin: 0 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--secondary-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-item-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .menu-item p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .menu-item .price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* 4. O nas Section */
+        .about-section {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* 5. Opinie Section */
+        .testimonials-section {
+            padding: 100px 0;
+            background-color: var(--bg-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "❝";
+            font-size: 4rem;
+            color: var(--secondary-color);
+            opacity: 0.2;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .author {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* 6. Kontakt Section */
+        .contact-section {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+
+        .contact-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(211, 47, 47, 0.2);
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* 7. Stopka */
+        footer {
+            background-color: #222;
+            color: #ccc;
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 40px;
+        }
+
+        .footer-section {
+            margin: 20px;
+        }
+
+        .footer-section h3 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            font-size: 1.5rem;
+            letter-spacing: 15px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* W prawdziwym projekcie tutaj dodalibyśmy hamburger menu */
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .about-content {
+                flex-direction: column;
+            }
+            .filter-btn {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <img src="logo.svg" alt="La Bella Pizza Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">O nas</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container fade-in">
+            <h1>Prawdziwy Smak Italii</h1>
+            <p>Wypiekana w piecu opalanym drewna, z miłością od 1995 roku.</p>
+            <a href="#menu" class="btn">Zamów teraz</a>
+        </div>
+    </header>
+
+    <section id="menu" class="menu-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Nasze Menu</h2>
+            
+            <div class="filter-btns">
+                <button class="filter-btn active" data-filter="all">Wszystkie</button>
+                <button class="filter-btn" data-filter="meat">Mięsne</button>
+                <button class="filter-btn" data-filter="vege">Wegetariańskie</button>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item vege">
+                    <div class="menu-item-icon">🍅</div>
+                    <h3>Margherita</h3>
+                    <p>Sos pomidorowy San Marzano, mozzarella fior di latte, świeża bazylia, oliwa extra virgin.</p>
+                    <div class="price">32 zł</div>
+                </div>
+                <div class="menu-item meat">
+                    <div class="menu-item-icon">🌶️</div>
+                    <h3>Pepperoni</h3>
+                    <p>Sos pomidorowy, mozzarella, podwójne włoskie salami piccante, peperoncino.</p>
+                    <div class="price">38 zł</div>
+                </div>
+                <div class="menu-item meat">
+                    <div class="menu-item-icon">🍄</div>
+                    <h3>Capricciosa</h3>
+                    <p>Sos pomidorowy, mozzarella, szynka cotto, pieczarki, karczochy, czarne oliwki.</p>
+                    <div class="price">42 zł</div>
+                </div>
+                <div class="menu-item vege">
+                    <div class="menu-item-icon">🧀</div>
+                    <h3>Quattro Formaggi</h3>
+                    <p>Sos śmietanowy, mozzarella, gorgonzola, provolone, parmezan.</p>
+                    <div class="price">45 zł</div>
+                </div>
+                <div class="menu-item meat">
+                    <div class="menu-item-icon">🔥</div>
+                    <h3>Diavola</h3>
+                    <p>Sos pomidorowy, mozzarella, pikantne salami spianata, czerwona cebula, jalapeño.</p>
+                    <div class="price">44 zł</div>
+                </div>
+                <div class="menu-item vege">
+                    <div class="menu-item-icon">🍃</div>
+                    <h3>Verdure</h3>
+                    <p>Sos pomidorowy, mozzarella, grillowana cukinia, bakłażan, papryka, rukola.</p>
+                    <div class="price">39 zł</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section fade-in">
+        <div class="container about-content">
+            <div class="about-text">
+                <h2>O La Bella Pizza</h2>
+                <p>Nasza historia zaczyna się w małym miasteczku w Neapolu, skąd przywieźliśmy tradycyjną recepturę na ciasto, które dojrzewa przez 48 godzin. Każdy składnik sprowadzamy od lokalnych włoskich dostawców, aby zapewnić Ci autentyczne doznania kulinarne.</p>
+                <br>
+                <p>Wierzymy, że dobra pizza to nie tylko jedzenie – to powód do spotkań, radości i dzielenia się chwilą z bliskimi. Zapraszamy do naszego stołu!</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555072956-7758afb20e8f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Piec do pizzy">
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials-section fade-in">
+        <div class="container">
+            <h2 class="section-title">Co mówią klienci</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Najlepsza pizza w mieście! Cieniutkie ciasto, chrupiące brzegi i mnóstwo pysznych składników. Czuć, że używają prawdziwych włoskich produktów."</p>
+                    <div class="author">- Anna Kowalska</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Obsługa na najwyższym poziomie, a Margherita smakuje dokładnie tak, jak jadłem w Neapolu. Zdecydowanie moje nowe ulubione miejsce."</p>
+                    <div class="author">- Michał Nowak</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Diavola jest obłędnie pikantna! Miejsce ma super klimat, a zapach z pieca opalanego drewnem czuć już na ulicy. Polecam z całego serca!"</p>
+                    <div class="author">- Karolina Wiśniewska</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section fade-in">
+        <div class="container contact-wrapper">
+            <h2 class="section-title">Zarezerwuj Stolik</h2>
+            <form class="contact-form" id="contactForm">
+                <input type="text" id="name" placeholder="Twoje imię" required>
+                <input type="email" id="email" placeholder="Twój e-mail" required>
+                <textarea id="message" placeholder="Twoja wiadomość lub szczegóły rezerwacji..." required></textarea>
+                <button type="submit" class="btn">Wyślij Wiadomość</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Godziny otwarcia</h3>
+                <p>Pon - Czw: 12:00 - 22:00</p>
+                <p>Pt - Sob: 12:00 - 23:00</p>
+                <p>Niedziela: 13:00 - 21:00</p>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>ul. Włoska 12, 00-001 Warszawa</p>
+                <p>Tel: +48 123 456 789</p>
+                <p>Email: ciao@labellapizza.pl</p>
+            </div>
+            <div class="footer-section">
+                <h3>Znajdź nas</h3>
+                <div class="social-links">
+                    📱 💻 📸
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 La Bella Pizza. Wszelkie prawa zastrzeżone.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. Filtrowanie Menu ---
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Usuń klasę active ze wszystkich przycisków
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Dodaj klasę active do klikniętego
+                    btn.classList.add('active');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    // Pokaż/ukryj elementy menu
+                    menuItems.forEach(item => {
+                        if (filterValue === 'all') {
+                            item.style.display = 'block';
+                        } else if (item.classList.contains(filterValue)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // --- 2. Walidacja i obsługa formularza ---
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault(); // Zapobiega przeładowaniu strony
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                if (name && email && message) {
+                    alert(`Dziękujemy ${name}! Twoja wiadomość została wysłana.`);
+                    form.reset(); // Czyszczenie formularza
+                } else {
+                    alert('Proszę wypełnić wszystkie pola.');
+                }
+            });
+
+            // --- 3. Animacje wejścia (Intersection Observer) ---
+            const faders = document.querySelectorAll('.fade-in');
+            
+            const appearOptions = {
+                threshold: 0.15, // Uruchom gdy 15% elementu jest widoczne
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        return;
+                    } else {
+                        entry.target.classList.add('appear');
+                        appearOnScroll.unobserve(entry.target); // Przestań obserwować po animacji
+                    }
+                });
+            }, appearOptions);
+
+            faders.forEach(fader => {
+                appearOnScroll.observe(fader);
+            });
+        });
+    </script>
+</body>
+</html>
